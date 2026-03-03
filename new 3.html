@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparateur d'Assurances Santé - ECG x Pereire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ecg-blue: #001280;
+            --ecg-blue-dark: #000c5a;
+            --ecg-red: #e3001b;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f4f6f9;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --pereire-cyan: #00b4d8; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { color: var(--text-dark); background-color: var(--bg-white); line-height: 1.6; }
+
+        /* --- HEADER & MENU --- */
+        header {
+            background-color: var(--bg-white);
+            padding: 0 5%;
+            height: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: 800; color: var(--ecg-blue); text-transform: uppercase; letter-spacing: 1px; }
+        
+        nav { height: 100%; }
+        nav ul { list-style: none; display: flex; gap: 25px; height: 100%; align-items: center; }
+        nav ul li { position: relative; height: 100%; display: flex; align-items: center; }
+        nav ul li a { 
+            text-decoration: none; color: var(--ecg-blue); font-weight: 600; 
+            font-size: 13px; text-transform: uppercase; transition: color 0.3s;
+        }
+        nav ul li a:hover { color: var(--ecg-red); }
+
+        .dropdown:hover .dropdown-content { display: block; opacity: 1; transform: translateY(0); }
+        .dropdown-content {
+            display: none; position: absolute; top: 90px; left: 0; background-color: white;
+            min-width: 220px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); border-top: 3px solid var(--ecg-red);
+            padding: 10px 0;
+        }
+        .dropdown-content a {
+            color: var(--text-dark); padding: 12px 20px; text-decoration: none;
+            display: block; text-transform: none; font-size: 14px; border-bottom: 1px solid var(--bg-light);
+        }
+        .dropdown-content a:hover { background-color: var(--bg-light); color: var(--ecg-red); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 18, 128, 0.92) 0%, rgba(0, 18, 128, 0.7) 100%), url('https://images.unsplash.com/photo-1576091160550-2173dbc999ef?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white; padding: 100px 5%; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+        }
+
+        .hero-text { flex: 1.2; min-width: 300px; }
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 25px; font-weight: 800; line-height: 1.1; }
+        .hero-text p { font-size: 1.2rem; margin-bottom: 35px; opacity: 0.95; font-weight: 300; max-width: 600px; }
+
+        .hero-form-container {
+            flex: 0.8; min-width: 380px; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); border-bottom: 8px solid var(--ecg-red);
+        }
+        .hero-form-container h3 { color: var(--ecg-blue); margin-bottom: 25px; font-size: 1.5rem; text-align: center; font-weight: 800; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: var(--text-dark); margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-group select { width: 100%; padding: 15px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; background: #fdfdfd; }
+        
+        .btn {
+            display: inline-block; padding: 15px 30px; font-weight: 800; text-transform: uppercase;
+            text-decoration: none; border-radius: 6px; transition: all 0.3s ease; cursor: pointer;
+            border: none; font-size: 15px; text-align: center; width: 100%;
+        }
+        .btn-red { background-color: var(--ecg-red); color: white; }
+        .btn-red:hover { background-color: #b30015; transform: translateY(-3px); }
+
+        /* --- BANDEAU RÉASSURANCE --- */
+        .trust-bar {
+            background-color: #fff; padding: 40px 5%; display: flex; justify-content: space-around; 
+            align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--border-color);
+        }
+        .trust-item { flex: 1; min-width: 200px; text-align: center; position: relative; padding: 10px; }
+        .trust-item:not(:last-child)::after {
+            content: ""; position: absolute; right: 0; top: 20%; height: 60%; width: 1px; background-color: var(--pereire-cyan);
+        }
+        .trust-val { font-size: 2.8rem; font-weight: 800; color: var(--ecg-blue); line-height: 1; display: block; }
+        .trust-val sup { font-size: 1.2rem; top: -0.8em; }
+        .trust-label { font-size: 1.1rem; color: var(--pereire-cyan); font-weight: 600; margin-top: 10px; display: block; }
+        .trust-sub { font-size: 0.75rem; color: var(--text-light); margin-top: 5px; display: block; }
+
+        /* --- TITRES DE SECTION --- */
+        .section-title { text-align: center; color: var(--ecg-blue); font-size: 2.5rem; margin-bottom: 60px; font-weight: 800; position: relative; padding: 0 5%; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 5px; background-color: var(--ecg-red); margin: 20px auto 0; }
+
+        /* --- COMMENT ÇA MARCHE --- */
+        .steps { padding: 100px 5%; background: var(--bg-white); }
+        .steps-container { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+        .step-card { flex: 1; min-width: 300px; text-align: center; padding: 30px; border-radius: 10px; transition: 0.3s; }
+        .step-number { background: var(--ecg-blue); color: white; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; margin: 0 auto 25px; box-shadow: 0 10px 20px rgba(0, 18, 128, 0.2); }
+        .step-card h3 { color: var(--ecg-blue); margin-bottom: 15px; font-size: 1.3rem; }
+        .step-card p { color: var(--text-light); }
+
+        /* --- GRILLE GARANTIES --- */
+        .guarantees { padding: 100px 5%; background-color: var(--bg-light); }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .card { background: white; padding: 45px 35px; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.05); border-left: 5px solid var(--ecg-blue); transition: 0.3s; }
+        .card:hover { border-left-color: var(--ecg-red); transform: translateY(-5px); }
+        .card h3 { color: var(--ecg-blue); margin-bottom: 15px; font-size: 1.3rem; display: flex; align-items: center; gap: 12px; }
+        .card p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* --- ZIGZAG PROFILS --- */
+        .zigzag-row { display: flex; align-items: center; padding: 80px 5%; max-width: 1300px; margin: 0 auto; gap: 60px; }
+        .zigzag-row:nth-child(even) { flex-direction: row-reverse; }
+        .zigzag-image { flex: 1; }
+        .zigzag-image img { width: 100%; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); display: block; }
+        .zigzag-content { flex: 1; }
+        .zigzag-content h2 { color: var(--ecg-blue); font-size: 2.3rem; margin-bottom: 25px; font-weight: 800; }
+        .zigzag-content p { color: var(--text-light); margin-bottom: 25px; font-size: 1.1rem; }
+        .link-red { color: var(--ecg-red); font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--ecg-red); padding-bottom: 4px; }
+
+        /* --- FAQ ACCORDEON --- */
+        .faq { padding: 100px 5%; background: var(--bg-light); }
+        .faq-container { max-width: 850px; margin: 0 auto; }
+        details { background: white; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        summary { padding: 25px; font-weight: 700; color: var(--ecg-blue); cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+        summary::after { content: '+'; color: var(--ecg-red); font-size: 1.5rem; }
+        details[open] summary::after { content: '-'; }
+        .faq-content { padding: 0 25px 25px; color: var(--text-light); line-height: 1.8; }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--ecg-blue-dark); color: white; padding: 80px 5% 40px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { margin-bottom: 25px; font-size: 1.2rem; border-left: 4px solid var(--ecg-red); padding-left: 15px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.95rem; transition: 0.3s; }
+        .footer-col a:hover { color: white; padding-left: 5px; }
+        .footer-bottom { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; color: #888; }
+
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; padding: 60px 5%; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-form-container { min-width: 100%; }
+            .zigzag-row { flex-direction: column !important; text-align: center; }
+            .trust-item:not(:last-child)::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ECG ASSURANCES</div>
+        <nav>
+            <ul>
+                <li class="dropdown">
+                    <a href="#">Nos Produits ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#">Mutuelle Santé</a>
+                        <a href="#">Assurance Senior</a>
+                        <a href="#">Assurance Famille</a>
+                        <a href="#">Santé TNS</a>
+                        <a href="#">Prévoyance</a>
+                        <a href="#">Assurance Emprunteur</a>
+                    </div>
+                </li>
+                <li><a href="#">Mutuelle Santé</a></li>
+                <li><a href="#">Assurance Senior</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Le Groupe</a></li>
+            </ul>
+        </nav>
+        <a href="#simulateur" class="btn btn-red" style="width: auto;">Mon Devis Gratuit</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Le comparateur expert pour votre Mutuelle Santé</h1>
+            <p>Économisez jusqu'à 45% sur votre contrat tout en bénéficiant de remboursements supérieurs. Comparez +50 assureurs en 2 minutes avec l'expertise ECG x Pereire.</p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <span style="background: rgba(255,255,255,0.15); padding: 8px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 600;">✓ Sans engagement</span>
+                <span style="background: rgba(255,255,255,0.15); padding: 8px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 600;">✓ 100% Indépendant</span>
+            </div>
+        </div>
+        
+        <div class="hero-form-container" id="simulateur">
+            <h3>Calculez votre tarif en ligne</h3>
+            <form>
+                <div class="form-group">
+                    <label>Vous êtes :</label>
+                    <select>
+                        <option>Particulier (Salarié, sans emploi...)</option>
+                        <option>Senior / Retraité</option>
+                        <option>Indépendant / TNS</option>
+                        <option>Chef d'entreprise</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Votre priorité :</label>
+                    <select>
+                        <option>Équilibré (Hospit + Soins courants)</option>
+                        <option>Renfort Optique & Dentaire</option>
+                        <option>Garanties Maximales</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-red">Comparer les offres</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="trust-bar">
+        <div class="trust-item">
+            <span class="trust-val">+60<sup>k</sup></span>
+            <span class="trust-label">Clients satisfaits</span>
+        </div>
+        <div class="trust-item">
+            <span class="trust-val">2<sup>ème</sup></span>
+            <span class="trust-label">Meilleur courtier de France</span>
+            <span class="trust-sub">*source : Opinions Assurances</span>
+        </div>
+        <div class="trust-item">
+            <span class="trust-val">4.9 ⭐</span>
+            <span class="trust-label">Sur Google avis</span>
+        </div>
+        <div class="trust-item">
+            <span class="trust-val">+30<sup>ans</sup></span>
+            <span class="trust-label">D'excellence</span>
+        </div>
+    </div>
+
+    <section class="steps">
+        <h2 class="section-title">Votre mutuelle en 3 étapes</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Comparez</h3>
+                <p>Remplissez notre formulaire en 2 minutes pour accéder aux meilleures offres du marché adaptées à votre profil.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Choisissez</h3>
+                <p>Nos conseillers experts vous accompagnent pour décrypter les garanties et choisir le contrat au meilleur rapport qualité/prix.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Économisez</h3>
+                <p>Souscrivez en ligne sereinement. Nous nous occupons de la résiliation gratuite de votre ancienne mutuelle.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantees">
+        <h2 class="section-title">Des garanties qui vous protègent vraiment</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>🏥 Hospitalisation</h3>
+                <p>Prise en charge de la chambre particulière, du lit d'accompagnant et des dépassements d'honoraires chirurgicaux.</p>
+            </div>
+            <div class="card">
+                <h3>🦷 Soins Dentaires</h3>
+                <p>Remboursements élevés sur les prothèses, implants et l'orthodontie. Accès direct au panier 100% Santé.</p>
+            </div>
+            <div class="card">
+                <h3>👓 Optique</h3>
+                <p>Forfaits annuels pour montures et verres complexes, ainsi qu'une prise en charge des lentilles et de la chirurgie laser.</p>
+            </div>
+            <div class="card">
+                <h3>🌿 Médecines Douces</h3>
+                <p>Forfait inclus pour l'ostéopathie, la psychologie, l'étiopathie et bien d'autres spécialités non remboursées par la CPAM.</p>
+            </div>
+            <div class="card">
+                <h3>📞 Téléconsultation</h3>
+                <p>Accès 24h/24 et 7j/7 à un médecin par vidéo, sans avance de frais, pour tous les membres de votre famille.</p>
+            </div>
+            <div class="card">
+                <h3>🔒 Assistance</h3>
+                <p>Aide à domicile, garde d'enfants ou transfert des animaux de compagnie en cas d'hospitalisation imprévue.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="zigzag-row">
+            <div class="zigzag-image">
+                <img src="https://images.unsplash.com/photo-1534120247760-c44c3e4a62f1?auto=format&fit=crop&w=800&q=80" alt="Mutuelle Senior">
+            </div>
+            <div class="zigzag-content">
+                <h2>Spécial Senior : Une retraite sereine</h2>
+                <p>Parce que vos besoins évoluent, nos contrats seniors renforcent les postes clés comme l'audition, les cures thermales et l'optique, tout en supprimant les garanties inutiles.</p>
+                <a href="#" class="link-red">Découvrir les offres Senior →</a>
+            </div>
+        </div>
+
+        <div class="zigzag-row">
+            <div class="zigzag-image">
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="Mutuelle Famille">
+            </div>
+            <div class="zigzag-content">
+                <h2>Famille : La tribu protégée</h2>
+                <p>Profitez de tarifs dégressifs dès le 2ème enfant et de la gratuité pour le 3ème. Des garanties fortes pour l'orthodontie de vos enfants et la maternité.</p>
+                <a href="#" class="link-red">Comparer les offres Famille →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2 class="section-title">Questions Fréquentes</h2>
+        <div class="faq-container">
+            <details>
+                <summary>Quand puis-je changer de mutuelle ?</summary>
+                <div class="faq-content">Grâce à la loi RIA (Résiliation Infra-Annuelle), vous pouvez changer de mutuelle à tout moment dès que votre contrat a plus d'un an d'ancienneté, sans frais ni justificatif.</div>
+            </details>
+            <details>
+                <summary>Qu'est-ce que le 100% Santé ?</summary>
+                <div class="faq-content">C'est une réforme qui permet d'accéder à des lunettes, des prothèses dentaires et des aides auditives sans aucun reste à charge (0€) pour l'assuré, sur une sélection de produits.</div>
+            </details>
+            <details>
+                <summary>Proposez-vous des contrats éligibles Loi Madelin ?</summary>
+                <div class="faq-content">Oui, nous disposons d'une gamme complète pour les TNS (Travailleurs Non Salariés) permettant de déduire les cotisations de votre revenu imposable.</div>
+            </details>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="color:white; margin-bottom: 20px;">ECG GROUP</div>
+                <p style="font-size: 0.85rem; opacity: 0.7;">Expertise en conseil et gestion d'assurances pour particuliers et professionnels. Le courtier qui défend votre pouvoir d'achat.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="#">Mutuelle Particulier</a></li>
+                    <li><a href="#">Mutuelle Senior</a></li>
+                    <li><a href="#">Santé Entreprise</a></li>
+                    <li><a href="#">Prévoyance</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Le Groupe</h4>
+                <ul>
+                    <li><a href="#">À propos de nous</a></li>
+                    <li><a href="#">Nos engagements</a></li>
+                    <li><a href="#">Le Blog</a></li>
+                    <li><a href="#">Recrutement</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ECG Assurances (Fusion Pereire Assurances) - Tous droits réservés. Mentions Légales | RGPD
+        </div>
+    </footer>
+
+</body>
+</html>
